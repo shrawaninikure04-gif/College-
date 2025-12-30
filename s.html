@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FoodLens Local</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #f4f6f8;
+      padding: 50px;
+    }
+    h1 { color: #2e7d32; }
+    input {
+      margin: 15px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    #output {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: white;
+      display: inline-block;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍽️ FoodLens Local</h1>
+  <p>Upload your food image (Before Eating)</p>
+
+  <input type="file" id="foodImage" accept="image/*">
+  <br><br>
+  <button onclick="analyzeFood()">Analyze Food</button>
+
+  <div id="output"></div>
+
+  <script>
+    function analyzeFood() {
+      const fileInput = document.getElementById("foodImage");
+      const output = document.getElementById("output");
+
+      if (fileInput.files.length === 0) {
+        alert("Please upload an image first!");
+        return;
+      }
+
+      // Demo logic (simulated AI)
+      const detectedFood = ["Rice", "Dal", "Vegetable Curry"];
+      const calories = 480;
+      const protein = 18;
+      const waste = 25;
+      const suggestion = "Reduce rice portion to minimize waste.";
+
+      // Show result
+      output.innerHTML = `
+        <h3>🍽️ Food Analysis Result</h3>
+        <b>Detected Food:</b> ${detectedFood.join(", ")}<br>
+        <b>Calories:</b> ${calories} kcal<br>
+        <b>Protein:</b> ${protein} g<br>
+        <b>Food Waste:</b> ${waste}%<br>
+        <b>AI Suggestion:</b> ${suggestion}
+      `;
+    }
+  </script>
+
+</body>
+</html>
